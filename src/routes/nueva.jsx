@@ -256,7 +256,6 @@ export default function NuevaReceta() {
               <label class="block text-lg font-semibold text-[#34495e] mb-2">Pasos</label>
               <div class="space-y-4">
               <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-
                   <input
                     type="text"
                     value={tituloPaso()}

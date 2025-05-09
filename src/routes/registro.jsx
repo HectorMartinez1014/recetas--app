@@ -23,7 +23,7 @@ export default function Register() {
       email: email(),
       password: password(),
       options: {
-        emailRedirectTo: "http://localhost:3000/setUsername",
+        emailRedirectTo: "https://recetas-app-kappa.vercel.app/setUsername",
       },
     });
     

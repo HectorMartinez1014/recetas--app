@@ -103,7 +103,7 @@ export default function Login() {
                 }
 
                 const { error } = await supabase.auth.resetPasswordForEmail(email(), {
-                  redirectTo: "http://localhost:3000/reset-password", // Reemplaza por tu URL real
+                  redirectTo: "https://recetas-app-kappa.vercel.app/reset-password", // Reemplaza por tu URL real
                 });
 
                 if (error) {
