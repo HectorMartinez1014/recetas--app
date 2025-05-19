@@ -138,7 +138,7 @@ export default function EditarReceta() {
 
             <div>
               <label class="block text-lg font-semibold text-[#34495e] mb-2">Ingredientes</label>
-              <div class="flex gap-4 mb-4">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <input value={nombreIngrediente()} onInput={e => setNombreIngrediente(e.target.value)} placeholder="Nombre" class="border border-[#bdc3c7] p-4 rounded-lg w-full text-black focus:outline-none focus:ring-2 focus:ring-neutral-900" />
                 <input value={cantidadIngrediente()} onInput={e => setCantidadIngrediente(e.target.value)} placeholder="Cantidad" class="border border-[#bdc3c7] p-4 rounded-lg w-full text-black focus:outline-none focus:ring-2 focus:ring-neutral-900" />
                 <button type="button" onClick={agregarIngrediente} class="bg-green-700 hover:bg-green-950 text-white py-3 px-6 rounded-lg">Agregar</button>
@@ -155,7 +155,7 @@ export default function EditarReceta() {
 
             <div>
               <label class="block text-lg font-semibold text-[#34495e] mb-2">Pasos</label>
-              <div class="flex gap-4 mb-4">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <input value={tituloPaso()} onInput={e => setTituloPaso(e.target.value)} placeholder="Título del paso" class="border border-[#bdc3c7] p-4 rounded-lg w-full text-black focus:outline-none focus:ring-2 focus:ring-neutral-900" />
                 <input value={descripcionPaso()} onInput={e => setDescripcionPaso(e.target.value)} placeholder="Descripción del paso" class="border border-[#bdc3c7] p-4 rounded-lg w-full text-black focus:outline-none focus:ring-2 focus:ring-neutral-900" />
                 <button type="button" onClick={agregarPaso} class="bg-green-700 hover:bg-green-950 text-white py-3 px-6 rounded-lg">Agregar</button>
