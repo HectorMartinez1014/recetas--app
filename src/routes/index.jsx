@@ -100,11 +100,11 @@ export default function Home() {
         when={username()}
         fallback={
           <div class="bg-white p-6 rounded-xl shadow-md mb-6 text-center">
-            <h2 class="text-2xl font-bold font-merriweather mb-2">Bienvenido a <span class="text-yellow-600">La Cava del Chef</span></h2>
+            <h2 class="text-2xl font-bold font-merriweather mb-2">Bienvenido a <span class="text-green-800">La Cava del Chef</span></h2>
             <p class="text-gray-700 mb-4">Explora deliciosas recetas o inicia sesión para personalizar tu experiencia.</p>
             <a
               href="/login"
-              class="inline-block bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-full transition"
+              class="inline-block bg-green-600 hover:bg-green-800 text-white font-semibold py-2 px-4 rounded-full transition"
             >
               Iniciar sesión
             </a>
@@ -112,7 +112,7 @@ export default function Home() {
         }
       >
         <div class="bg-white p-6 rounded-xl shadow-md mb-6 text-center">
-          <h2 class="text-2xl font-bold font-merriweather mb-2">Bienvenido, <a href="/perfil" class="text-yellow-700">{username()}</a> 👋</h2>
+          <h2 class="text-2xl font-bold font-merriweather mb-2">Bienvenido, <a href="/perfil" class="text-green-800">{username()}</a> 👋</h2>
           <p class="text-gray-700">
             Comienza a explorar recetas y descubre secretos culinarios
           </p>
