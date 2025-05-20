@@ -155,32 +155,27 @@ export default function AdminPanel() {
               {errorMsg() && <p class="text-red-600 mb-4">{errorMsg()}</p>}
               <ul class="space-y-2 max-h-80 overflow-y-auto">
                 {users().map((user) => (
-                  <li
-                    key={user.id}
-                    class="p-2 bg-white border rounded flex justify-between items-center"
-                  >
-                    <span
-                      class="cursor-pointer"
-                      onClick={() => navigate(`/perfil/${user.id}`)}
-                    >
+                  <li key={user.id} class="p-2 bg-white border rounded flex justify-between items-center flex-wrap gap-2">
+                    <span class="cursor-pointer hover:underline" onClick={() => navigate(`/perfil-publico/${user.id}`)}>
                       {user.username || "Sin nombre de usuario"}
                     </span>
 
-                    <div class="flex gap-2">
+                    <div class="flex gap-2 flex-col sm:flex-row">
                       <button
                         onClick={() => handleRoleChange(user.id, user.role !== "admin")}
-                        class="bg-green-700 text-white px-4 py-1 rounded hover:bg-green-950 transition"
+                        class="bg-green-700 text-white px-3 py-1 rounded hover:bg-green-900 transition text-sm"
                       >
                         {user.role === "admin" ? "Quitar admin" : "Hacer admin"}
                       </button>
                       <button
                         onClick={() => handleDeleteUser(user.id)}
-                        class="bg-red-600 text-white px-4 py-1 rounded hover:bg-red-800 transition"
+                        class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-800 transition text-sm"
                       >
                         Eliminar
                       </button>
                     </div>
                   </li>
+
                 ))}
               </ul>
 
