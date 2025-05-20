@@ -38,6 +38,21 @@ export default function AdminPanel() {
     await fetchUsers(profile.id);
     return true;
   });
+  const handleDeleteUser = async (userId) => {
+    const confirm = window.confirm("¿Estás seguro de que quieres eliminar completamente al usuario?");
+    if (!confirm) return;
+
+    const { error } = await supabase.rpc("delete_user_completely", { uid: userId });
+
+    if (error) {
+      setErrorMsg("Error al eliminar usuario: " + error.message);
+    } else {
+      setSuccessMsg("Usuario eliminado correctamente.");
+      await fetchUsers(userProfile().id);
+    }
+  };
+
+
 
   const fetchCategories = async () => {
     const { data } = await supabase.from("categorias").select("*");
@@ -88,6 +103,13 @@ export default function AdminPanel() {
   };
 
   const handleRoleChange = async (userId, isAdmin) => {
+    const confirmMsg = isAdmin
+      ? "¿Estás seguro de que quieres hacer admin a este usuario?"
+      : "¿Estás seguro de que quieres quitar el rol de admin a este usuario?";
+
+    const confirmed = window.confirm(confirmMsg);
+    if (!confirmed) return;
+
     try {
       const { error } = await supabase
         .from("profiles")
@@ -95,11 +117,14 @@ export default function AdminPanel() {
         .eq("id", userId);
 
       if (error) throw error;
+
       await fetchUsers(userProfile().id);
+      setSuccessMsg("Rol actualizado con éxito.");
     } catch (err) {
       setErrorMsg("Hubo un error al cambiar el rol: " + err.message);
     }
   };
+
 
   return (
     <main class="min-h-screen bg-white text-black px-6 py-10">
@@ -130,17 +155,36 @@ export default function AdminPanel() {
               {errorMsg() && <p class="text-red-600 mb-4">{errorMsg()}</p>}
               <ul class="space-y-2 max-h-80 overflow-y-auto">
                 {users().map((user) => (
-                  <li key={user.id} class="p-2 bg-white border rounded flex justify-between items-center">
-                    <span>{user.username || "Sin nombre de usuario"}</span>
-                    <button
-                      onClick={() => handleRoleChange(user.id, user.role !== "admin")}
-                      class="bg-green-700 text-white px-4 py-1 rounded hover:bg-green-950 transition"
+                  <li
+                    key={user.id}
+                    class="p-2 bg-white border rounded flex justify-between items-center"
+                  >
+                    <span
+                      class="cursor-pointer"
+                      onClick={() => navigate(`/perfil/${user.id}`)}
                     >
-                      {user.role === "admin" ? "Quitar admin" : "Hacer admin"}
-                    </button>
+                      {user.username || "Sin nombre de usuario"}
+                    </span>
+
+                    <div class="flex gap-2">
+                      <button
+                        onClick={() => handleRoleChange(user.id, user.role !== "admin")}
+                        class="bg-green-700 text-white px-4 py-1 rounded hover:bg-green-950 transition"
+                      >
+                        {user.role === "admin" ? "Quitar admin" : "Hacer admin"}
+                      </button>
+                      <button
+                        onClick={() => handleDeleteUser(user.id)}
+                        class="bg-red-600 text-white px-4 py-1 rounded hover:bg-red-800 transition"
+                      >
+                        Eliminar
+                      </button>
+                    </div>
                   </li>
                 ))}
               </ul>
+
+
             </section>
 
             {/* Categorías */}
