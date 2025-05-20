@@ -156,7 +156,7 @@ export default function AdminPanel() {
               <ul class="space-y-2 max-h-80 overflow-y-auto">
                 {users().map((user) => (
                   <li key={user.id} class="p-2 bg-white border rounded flex justify-between items-center flex-wrap gap-2">
-                    <span class="cursor-pointer hover:underline" onClick={() => navigate(`/perfil-publico/${user.id}`)}>
+                    <span class="cursor-pointer hover:underline" onClick={() => navigate(`/chef/${user.id}`)}>
                       {user.username || "Sin nombre de usuario"}
                     </span>
 
