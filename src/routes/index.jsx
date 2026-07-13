@@ -13,6 +13,8 @@ const fetchCategorias = async () => {
 
 // Obtener recetas con filtros
 const fetchRecetas = async ([categoriaId, orden]) => {
+  console.log("Entró a fetchRecetas");
+
   let query = supabase
     .from("recetas")
     .select(`
@@ -23,30 +25,19 @@ const fetchRecetas = async ([categoriaId, orden]) => {
     `)
     .eq("public", true);
 
-  if (categoriaId) {
-    query = query.eq("categoria", categoriaId);
-  }
+  const { data, error } = await supabase
+  .from("recetas")
+  .select("*");
 
-  // Ordenar
-  if (orden === "asc") {
-    query = query.order("created_at", { ascending: true });
-  } else if (orden === "desc") {
-    query = query.order("created_at", { ascending: false });
-  }
+console.log(data);
+console.log(error);
 
-  const { data, error } = await query;
+  console.log("DATA:", data);
+  console.log("ERROR:", error);
+
   if (error) {
-    console.error("Error al obtener recetas:", error);
+    console.error(error);
     return [];
-  }
-
-  // Ordenar por mejor puntuación si se seleccionó "mejor"
-  if (orden === "mejor") {
-    data.sort((a, b) => {
-      const promA = calcPromedio(a.valoraciones);
-      const promB = calcPromedio(b.valoraciones);
-      return promB - promA;
-    });
   }
 
   return data;
