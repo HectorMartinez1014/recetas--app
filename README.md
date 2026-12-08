@@ -1,32 +1,105 @@
-# SolidStart
+# Recipe Sharing Platform
 
-Everything you need to build a Solid project, powered by [`solid-start`](https://start.solidjs.com);
+A web application where users can discover, publish, and manage recipes. The platform provides user profiles and community features that allow users to interact through comments and ratings.
+## Live Demo
 
-## Creating a project
+[View the application](https://recetas-app-kappa.vercel.app/)
+## Features
 
-```bash
-# create a new project in the current directory
-npm init solid@latest
+- **User Authentication:** Sign up, sign in, and email-based password recovery.
+- **Recipe Management:** Create, browse, edit, and delete recipes.
+- **Recipe Details:** Publish recipes with photos, ingredients, and preparation instructions.
+- **User Profiles:** Customize profiles with photos and descriptions, and explore recipes published by other users.
+- **Community Interaction:** Comment on and rate recipes.
+- **Administration Panel:** Manage users, categories, and platform content.
+- **Public Browsing:** Browse published recipes without creating an account. Authentication is required for account-related actions and content management.
 
-# create a new project in my-app
-npm init solid@latest my-app
-```
+## Technologies
 
-## Developing
+- **Frontend:** SolidJS, JavaScript, Tailwind CSS
+- **Backend:** Supabase
+- **Database:** PostgreSQL
+- **Authentication:** Supabase Auth
+- **Routing:** @solidjs/router
+- **Build Tool:** Vite
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Screenshots
 
-```bash
-npm run dev
+### Home Page
+![Home Page](screenshots/home.png)
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+### Ratings
+![Ratings](screenshots/ratings.png)
 
-## Building
+### User Profile
+![User Profile](screenshots/user-profile.png)
 
-Solid apps are built with _presets_, which optimise your project for deployment to different environments.
+### Administration Panel
+![Administration Panel](screenshots/admin-panel.png)
 
-By default, `npm run build` will generate a Node app that you can run with `npm start`. To use a different preset, add it to the `devDependencies` in `package.json` and specify in your `app.config.js`.
+## Getting Started
 
-## This project was created with the [Solid CLI](https://solid-cli.netlify.app)
+### Prerequisites
+
+- Node.js 22 or later
+- npm
+- A Supabase project
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/HectorMartinez1014/recetas--app.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd recetas--app
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env.local` file in the project root and configure the required environment variables.
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+## Environment Variables
+
+The application requires the following variables:
+
+| Variable | Description |
+|---|---|
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key |
+
+Use your own Supabase project credentials. Never expose secret or service-role keys in client-side code.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the application for production |
+| `npm run start` | Starts the production server |
+
+## Future Improvements
+
+- Improve database security policies and access control.
+- Enhance application performance and user experience.
+- Add further recipe discovery and filtering features.
+
+## Author
+
+**Héctor Alejandro Martínez Figueroa**
+
+[GitHub Profile](https://github.com/HectorMartinez1014)
